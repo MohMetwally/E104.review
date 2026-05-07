@@ -1,217 +1,156 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>English Quiz</title>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E104 Review Quiz</title>
 <style>
-    body{
-        font-family: Arial, sans-serif;
-        background:#f4f7fb;
-        padding:20px;
-        color:#222;
-    }
-
-    h1{
-        text-align:center;
-        color:#0b5ed7;
-    }
-
-    .quiz-container{
-        max-width:1000px;
-        margin:auto;
-        background:white;
-        padding:25px;
-        border-radius:15px;
-        box-shadow:0 0 15px rgba(0,0,0,0.1);
-    }
-
-    .question{
-        margin-bottom:25px;
-        padding:15px;
-        border-left:5px solid #0b5ed7;
-        background:#f9fbff;
-        border-radius:10px;
-    }
-
-    .question h3{
-        margin-bottom:10px;
-    }
-
-    label{
-        display:block;
-        margin:8px 0;
-        cursor:pointer;
-    }
-
-    button{
-        display:block;
-        margin:30px auto;
-        padding:14px 30px;
-        border:none;
-        background:#0b5ed7;
-        color:white;
-        font-size:18px;
-        border-radius:10px;
-        cursor:pointer;
-    }
-
-    button:hover{
-        background:#094db1;
-    }
-
-    #result{
-        text-align:center;
-        font-size:28px;
-        margin-top:30px;
-        font-weight:bold;
-    }
-
-    .correct{
-        color:green;
-    }
-
-    .wrong{
-        color:red;
-    }
+body{font-family:Arial,sans-serif;background:#f4f6f8;margin:0;padding:20px}
+.container{max-width:900px;margin:auto;background:white;padding:25px;border-radius:12px;box-shadow:0 0 10px #ccc}
+h1{text-align:center;color:#1d3557}
+.question{margin:18px 0;padding:15px;border:1px solid #ddd;border-radius:8px;background:#fafafa}
+.question p{font-weight:bold}
+label{display:block;margin:8px 0;padding:8px;background:white;border-radius:6px;cursor:pointer}
+button{display:block;margin:25px auto;padding:14px 35px;font-size:18px;border:none;border-radius:8px;background:#1d3557;color:white;cursor:pointer}
+.correct{background:#d4edda!important}
+.wrong{background:#f8d7da!important}
+#result{text-align:center;font-size:22px;font-weight:bold;margin-top:20px}
 </style>
 </head>
-
 <body>
 
-<div class="quiz-container">
+<div class="container">
+<h1>E104 Review Quiz</h1>
 
-<h1>English Grammar Quiz</h1>
+<form id="quizForm"></form>
 
-<form id="quizForm">
-
-<!-- Question 1 -->
-<div class="question">
-<h3>1. Jill has driven the same car ______ 2004.</h3>
-
-<label><input type="radio" name="q1" value="wrong"> for</label>
-<label><input type="radio" name="q1" value="correct"> since</label>
-</div>
-
-<!-- Question 2 -->
-<div class="question">
-<h3>2. I have been a teacher ______ several years.</h3>
-
-<label><input type="radio" name="q2" value="correct"> for</label>
-<label><input type="radio" name="q2" value="wrong"> since</label>
-</div>
-
-<!-- Question 3 -->
-<div class="question">
-<h3>3. I'm so sleepy. I've been awake ______ 4:00 this morning.</h3>
-
-<label><input type="radio" name="q3" value="wrong"> for</label>
-<label><input type="radio" name="q3" value="correct"> since</label>
-</div>
-
-<!-- Question 4 -->
-<div class="question">
-<h3>4. Marcus has lived in Dubai ______ 2010.</h3>
-
-<label><input type="radio" name="q4" value="wrong"> for</label>
-<label><input type="radio" name="q4" value="correct"> since</label>
-</div>
-
-<!-- Question 5 -->
-<div class="question">
-<h3>5. How are you? I haven't seen you ______ high school.</h3>
-
-<label><input type="radio" name="q5" value="wrong"> for</label>
-<label><input type="radio" name="q5" value="correct"> since</label>
-</div>
-
-<!-- Question 6 -->
-<div class="question">
-<h3>6. My hometown is not an exciting place. The nightlife there is pretty ______.</h3>
-
-<label><input type="radio" name="q6" value="correct"> boring</label>
-<label><input type="radio" name="q6" value="wrong"> nice</label>
-<label><input type="radio" name="q6" value="wrong"> interesting</label>
-</div>
-
-<!-- Question 7 -->
-<div class="question">
-<h3>7. You ______ near the airport. It's too noisy.</h3>
-
-<label><input type="radio" name="q7" value="correct"> shouldn't stay</label>
-<label><input type="radio" name="q7" value="wrong"> can take</label>
-<label><input type="radio" name="q7" value="wrong"> should see</label>
-</div>
-
-<!-- Question 8 -->
-<div class="question">
-<h3>8. Hakone is very popular, too. ______ go there?</h3>
-
-<label><input type="radio" name="q8" value="correct"> Should I</label>
-<label><input type="radio" name="q8" value="wrong"> I should</label>
-</div>
-
-<!-- Question 9 -->
-<div class="question">
-<h3>9. A: Wow, you don't look very good! Do you feel OK?</h3>
-
-<h3>B: No, I think I'm getting a cold. What should I do ______ it?</h3>
-
-<label><input type="radio" name="q9" value="correct"> for</label>
-<label><input type="radio" name="q9" value="wrong"> to</label>
-<label><input type="radio" name="q9" value="wrong"> with</label>
-</div>
-
-<!-- Question 10 -->
-<div class="question">
-<h3>10. A: I don't want fast food tonight.</h3>
-
-<h3>B: ______</h3>
-
-<label><input type="radio" name="q10" value="wrong"> I don't either.</label>
-<label><input type="radio" name="q10" value="correct"> So do I.</label>
-<label><input type="radio" name="q10" value="wrong"> I do too.</label>
-</div>
-
-<button type="button" onclick="checkAnswers()">Submit</button>
-
-</form>
-
+<button onclick="submitQuiz()">Submit</button>
 <div id="result"></div>
-
 </div>
 
 <script>
+const questions = [
+{q:"Who’s Shawn?", options:["The middle-aged man on the couch.","That’s right."], answer:0},
+{q:"Where’s Samantha?", options:["She couldn’t make it.","I’d like to meet her."], answer:0},
+{q:"Is Avery the one wearing glasses?", options:["That’s right.","She’s running late."], answer:0},
+{q:"How tall is she?", options:["Fairly long.","Pretty short."], answer:1},
 
-function checkAnswers(){
+{q:"Jill has driven the same car ______ 2004.", options:["for","since"], answer:1},
+{q:"I have been a teacher ______ several years.", options:["for","since"], answer:0},
+{q:"I haven’t had this much fun ______ I was a kid!", options:["for","since"], answer:1},
+{q:"I’ve been awake ______ 4:00 this morning.", options:["for","since"], answer:1},
+{q:"Kyoko was an exchange student in Peru ______ a whole semester.", options:["for","since"], answer:0},
+{q:"Marcus has lived in Dubai ______ 2010.", options:["for","since"], answer:1},
+{q:"I haven’t seen you ______ high school.", options:["for","since"], answer:1},
+{q:"I’ve been here ______ over an hour!", options:["for","since"], answer:0},
+{q:"Mr. and Mrs. Lopez have been married ______ nearly 50 years.", options:["for","since"], answer:0},
 
-    let score = 0;
-    let total = 10;
+{q:"Has John visited his brother lately?", options:["How many times?","No, he hasn’t."], answer:1},
+{q:"Are you having a good time?", options:["Yes, in a long time.","Yes, really good."], answer:1},
+{q:"How long did Theresa stay at the party?", options:["For two hours.","Since midnight."], answer:0},
+{q:"Have you had breakfast?", options:["Yes, in a few minutes.","Yes, I’ve already eaten."], answer:1},
+{q:"How many times has Tony lost his keys?", options:["Twice.","Not yet."], answer:0},
+{q:"Do you want to see that new movie?", options:["I never have. What about you?","Sure. I hear it’s great."], answer:1},
+{q:"Have you been here long?", options:["No, not yet.","No, just a few minutes."], answer:1},
+{q:"Have you seen Sara today?", options:["Yes, I saw her this morning.","Yes, tomorrow."], answer:0},
 
-    for(let i = 1; i <= total; i++){
+{q:"Everything is very ______ in Singapore.", options:["cheap","expensive","noisy"], answer:1},
+{q:"Chicago is a really ______ city.", options:["beautiful","cheap","quiet"], answer:0},
+{q:"The nightlife there is pretty ______.", options:["boring","nice","interesting"], answer:0},
+{q:"It’s not very ______ late at night.", options:["hot","interesting","safe"], answer:2},
+{q:"It’s a very ______ city.", options:["spacious","crowded","relaxing"], answer:1},
 
-        let answers = document.getElementsByName("q"+i);
+{q:"You ______ the new zoo. It’s very interesting.", options:["shouldn’t miss","should see","can get"], answer:1},
+{q:"You ______ near the airport. It’s too noisy.", options:["shouldn’t stay","can take","should see"], answer:0},
+{q:"You ______ the museum. It has some new exhibits.", options:["should see","shouldn’t walk","can get"], answer:0},
+{q:"You ______ a bus tour of the city if you like.", options:["can take","shouldn’t miss","shouldn’t stay"], answer:0},
+{q:"You ______ alone at night. It’s too dangerous.", options:["shouldn’t walk","can get","should see"], answer:0},
+{q:"You ______ a taxi if you’re out late.", options:["can get","shouldn’t stay","shouldn’t miss"], answer:0},
 
-        for(let answer of answers){
+{q:"What ______ do there?", options:["should I","you should"], answer:0},
+{q:"______ miss Kyoto, the old capital city.", options:["You should","You shouldn’t"], answer:1},
+{q:"For example, ______ see the Ryoanji Temple.", options:["you should","I should"], answer:0},
+{q:"Hakone is very popular, too. ______ go there?", options:["Should I","I should"], answer:0},
+{q:"Yes, ______.", options:["you should","you shouldn’t"], answer:0},
+{q:"______ take a lot of money with me?", options:["Should I","I should"], answer:0},
+{q:"No, ______.", options:["you should","you shouldn’t"], answer:1},
+{q:"So when ______ go there?", options:["should I","I should"], answer:0},
 
-            if(answer.checked && answer.value === "correct"){
-                score++;
-            }
-        }
-    }
+{q:"Yes, please. I need something for a headache.", options:["Can I help you?","Should I help you?"], answer:0},
+{q:"Sure. Here you are.", options:["Can I have a bottle of pain medicine?","I suggest a bottle of pain medicine."], answer:0},
+{q:"I suggest this lotion. It works very well.", options:["What do you need for a sunburn?","What do you have for a sunburn?"], answer:1},
+{q:"Do you suggest this lotion?", options:["Yes, I do. It’s very effective.","Do you suggest this lotion?"], answer:0},
+{q:"Hi. Can I help you?", options:["Can I suggest something for sore muscles?","Could I have something for sore muscles?"], answer:1},
+{q:"Sure. Try this ointment.", options:["Could I try this ointment?","Try this ointment."], answer:0},
+{q:"Try these tablets. They really work.", options:["What should you get for the flu?","What do you suggest for the flu?"], answer:1},
+{q:"Try these tablets. They really work.", options:["OK, I’ll take them.","Try these tablets."], answer:0},
+{q:"Could I have a box of tissues?", options:["You should get a box of tissues.","Could I have a box of tissues?"], answer:1},
 
-    let result = document.getElementById("result");
+{q:"What should I do ______ it?", options:["for","to","with"], answer:0},
+{q:"You should stay ______ home.", options:["at","in","of"], answer:0},
+{q:"And go ______ bed early.", options:["in","of","to"], answer:2},
+{q:"Try drinking some hot tea ______ honey.", options:["for","of","with"], answer:2},
+{q:"I suggest you get a big box ______ tissues.", options:["at","in","of"], answer:2},
 
-    result.innerHTML = `Your Score: ${score} / ${total}`;
+{q:"I don’t want fast food tonight.", options:["I don’t either.","So do I.","I do too."], answer:0},
+{q:"I really like Mexican food.", options:["I don’t either.","So do I.","Neither do I."], answer:1},
+{q:"I’m in the mood for Italian food.", options:["I am too.","I don’t either.","Neither am I."], answer:0},
+{q:"I can’t stand spicy food.", options:["I can too.","Neither can I.","So can I."], answer:1},
+{q:"I don’t like greasy food very much.", options:["I don’t either.","So do I.","I do too."], answer:0},
+{q:"I want to eat healthy food for lunch.", options:["I don’t either.","I am too.","So do I."], answer:2},
 
-    if(score >= 8){
-        result.className = "correct";
-    }else{
-        result.className = "wrong";
-    }
+{q:"What would you like?", options:["I’ll be your server today.","Yes, I’d like to.","I’ll have a beef burrito."], answer:2},
+{q:"Would you like soup or salad?", options:["I guess I will, thanks.","I’d like soup, please.","Yes, please."], answer:1},
+{q:"What would you like on your pizza?", options:["I’ll have pepperoni.","I’d like a soda, please.","Small, please."], answer:0},
+{q:"Would you like anything to drink?", options:["No, thanks.","Yes, a hamburger, please.","I’ll have some noodles, please."], answer:0},
+{q:"What flavor ice cream would you like?", options:["Fresh, please.","Vanilla, please.","Ice cream, please."], answer:1},
+{q:"Would you like anything else?", options:["Yes, thank you very much.","Not at all, thanks.","That’ll be all, thanks."], answer:2},
+
+{q:"Baked potatoes are less ______ than french fries.", options:["greasy","healthy","spicy"], answer:0},
+{q:"In a restaurant, the server takes your ______.", options:["table","order","service"], answer:1},
+{q:"Many people like ______ on their salad.", options:["dessert","dressing","soda"], answer:1},
+{q:"They prefer food to be ______.", options:["bland","hot","rich"], answer:0},
+{q:"Strawberry is a popular ice cream ______.", options:["drink","flavor","meal"], answer:1}
+];
+
+const form = document.getElementById("quizForm");
+
+questions.forEach((item,index)=>{
+let div=document.createElement("div");
+div.className="question";
+div.innerHTML=`<p>${index+1}. ${item.q}</p>`;
+item.options.forEach((opt,i)=>{
+div.innerHTML+=`
+<label>
+<input type="radio" name="q${index}" value="${i}">
+${opt}
+</label>`;
+});
+form.appendChild(div);
+});
+
+function submitQuiz(){
+let score=0;
+questions.forEach((item,index)=>{
+let selected=document.querySelector(`input[name="q${index}"]:checked`);
+let labels=document.querySelectorAll(`input[name="q${index}"]`);
+labels.forEach(input=>{
+input.parentElement.classList.remove("correct","wrong");
+if(Number(input.value)===item.answer){
+input.parentElement.classList.add("correct");
 }
-
+});
+if(selected){
+if(Number(selected.value)===item.answer){
+score++;
+}else{
+selected.parentElement.classList.add("wrong");
+}
+}
+});
+document.getElementById("result").innerHTML=
+`Your score: ${score} / ${questions.length}`;
+}
 </script>
 
 </body>
