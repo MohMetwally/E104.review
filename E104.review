@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>English Quiz</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f4f7fb;
+        padding:20px;
+        color:#222;
+    }
+
+    h1{
+        text-align:center;
+        color:#0b5ed7;
+    }
+
+    .quiz-container{
+        max-width:1000px;
+        margin:auto;
+        background:white;
+        padding:25px;
+        border-radius:15px;
+        box-shadow:0 0 15px rgba(0,0,0,0.1);
+    }
+
+    .question{
+        margin-bottom:25px;
+        padding:15px;
+        border-left:5px solid #0b5ed7;
+        background:#f9fbff;
+        border-radius:10px;
+    }
+
+    .question h3{
+        margin-bottom:10px;
+    }
+
+    label{
+        display:block;
+        margin:8px 0;
+        cursor:pointer;
+    }
+
+    button{
+        display:block;
+        margin:30px auto;
+        padding:14px 30px;
+        border:none;
+        background:#0b5ed7;
+        color:white;
+        font-size:18px;
+        border-radius:10px;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#094db1;
+    }
+
+    #result{
+        text-align:center;
+        font-size:28px;
+        margin-top:30px;
+        font-weight:bold;
+    }
+
+    .correct{
+        color:green;
+    }
+
+    .wrong{
+        color:red;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+<h1>English Grammar Quiz</h1>
+
+<form id="quizForm">
+
+<!-- Question 1 -->
+<div class="question">
+<h3>1. Jill has driven the same car ______ 2004.</h3>
+
+<label><input type="radio" name="q1" value="wrong"> for</label>
+<label><input type="radio" name="q1" value="correct"> since</label>
+</div>
+
+<!-- Question 2 -->
+<div class="question">
+<h3>2. I have been a teacher ______ several years.</h3>
+
+<label><input type="radio" name="q2" value="correct"> for</label>
+<label><input type="radio" name="q2" value="wrong"> since</label>
+</div>
+
+<!-- Question 3 -->
+<div class="question">
+<h3>3. I'm so sleepy. I've been awake ______ 4:00 this morning.</h3>
+
+<label><input type="radio" name="q3" value="wrong"> for</label>
+<label><input type="radio" name="q3" value="correct"> since</label>
+</div>
+
+<!-- Question 4 -->
+<div class="question">
+<h3>4. Marcus has lived in Dubai ______ 2010.</h3>
+
+<label><input type="radio" name="q4" value="wrong"> for</label>
+<label><input type="radio" name="q4" value="correct"> since</label>
+</div>
+
+<!-- Question 5 -->
+<div class="question">
+<h3>5. How are you? I haven't seen you ______ high school.</h3>
+
+<label><input type="radio" name="q5" value="wrong"> for</label>
+<label><input type="radio" name="q5" value="correct"> since</label>
+</div>
+
+<!-- Question 6 -->
+<div class="question">
+<h3>6. My hometown is not an exciting place. The nightlife there is pretty ______.</h3>
+
+<label><input type="radio" name="q6" value="correct"> boring</label>
+<label><input type="radio" name="q6" value="wrong"> nice</label>
+<label><input type="radio" name="q6" value="wrong"> interesting</label>
+</div>
+
+<!-- Question 7 -->
+<div class="question">
+<h3>7. You ______ near the airport. It's too noisy.</h3>
+
+<label><input type="radio" name="q7" value="correct"> shouldn't stay</label>
+<label><input type="radio" name="q7" value="wrong"> can take</label>
+<label><input type="radio" name="q7" value="wrong"> should see</label>
+</div>
+
+<!-- Question 8 -->
+<div class="question">
+<h3>8. Hakone is very popular, too. ______ go there?</h3>
+
+<label><input type="radio" name="q8" value="correct"> Should I</label>
+<label><input type="radio" name="q8" value="wrong"> I should</label>
+</div>
+
+<!-- Question 9 -->
+<div class="question">
+<h3>9. A: Wow, you don't look very good! Do you feel OK?</h3>
+
+<h3>B: No, I think I'm getting a cold. What should I do ______ it?</h3>
+
+<label><input type="radio" name="q9" value="correct"> for</label>
+<label><input type="radio" name="q9" value="wrong"> to</label>
+<label><input type="radio" name="q9" value="wrong"> with</label>
+</div>
+
+<!-- Question 10 -->
+<div class="question">
+<h3>10. A: I don't want fast food tonight.</h3>
+
+<h3>B: ______</h3>
+
+<label><input type="radio" name="q10" value="wrong"> I don't either.</label>
+<label><input type="radio" name="q10" value="correct"> So do I.</label>
+<label><input type="radio" name="q10" value="wrong"> I do too.</label>
+</div>
+
+<button type="button" onclick="checkAnswers()">Submit</button>
+
+</form>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function checkAnswers(){
+
+    let score = 0;
+    let total = 10;
+
+    for(let i = 1; i <= total; i++){
+
+        let answers = document.getElementsByName("q"+i);
+
+        for(let answer of answers){
+
+            if(answer.checked && answer.value === "correct"){
+                score++;
+            }
+        }
+    }
+
+    let result = document.getElementById("result");
+
+    result.innerHTML = `Your Score: ${score} / ${total}`;
+
+    if(score >= 8){
+        result.className = "correct";
+    }else{
+        result.className = "wrong";
+    }
+}
+
+</script>
+
+</body>
+</html>
