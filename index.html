@@ -3,154 +3,852 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>E104 Review Quiz</title>
+<title>E104 Review Exam</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-body{font-family:Arial,sans-serif;background:#f4f6f8;margin:0;padding:20px}
-.container{max-width:900px;margin:auto;background:white;padding:25px;border-radius:12px;box-shadow:0 0 10px #ccc}
-h1{text-align:center;color:#1d3557}
-.question{margin:18px 0;padding:15px;border:1px solid #ddd;border-radius:8px;background:#fafafa}
-.question p{font-weight:bold}
-label{display:block;margin:8px 0;padding:8px;background:white;border-radius:6px;cursor:pointer}
-button{display:block;margin:25px auto;padding:14px 35px;font-size:18px;border:none;border-radius:8px;background:#1d3557;color:white;cursor:pointer}
-.correct{background:#d4edda!important}
-.wrong{background:#f8d7da!important}
-#result{text-align:center;font-size:22px;font-weight:bold;margin-top:20px}
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  padding:0;
+  font-family:'Poppins', Arial, sans-serif;
+  background:
+    linear-gradient(90deg, rgba(255,0,0,0.18) 0 2px, transparent 2px 100px),
+    repeating-linear-gradient(
+      to bottom,
+      #fffdf7 0px,
+      #fffdf7 31px,
+      #b9d7ff 32px
+    );
+}
+
+.exam-wrapper{
+  width:92%;
+  max-width:900px;
+  min-height:92vh;
+  margin:30px auto;
+  padding:35px;
+  background:rgba(255,255,255,0.96);
+  border:4px solid #d40000;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+h1{
+  text-align:center;
+  color:#c00000;
+  margin-top:0;
+  font-size:34px;
+}
+
+.progress{
+  text-align:center;
+  font-size:18px;
+  color:#444;
+  margin-bottom:25px;
+  font-weight:600;
+}
+
+.question{
+  font-size:25px;
+  line-height:1.8;
+  font-weight:600;
+  color:#222;
+  white-space:pre-line;
+  margin-bottom:25px;
+}
+
+.option{
+  display:block;
+  font-size:22px;
+  background:#fff;
+  border:2px solid #ddd;
+  border-radius:14px;
+  padding:15px 18px;
+  margin:14px 0;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.option:hover{
+  background:#fff3f3;
+  border-color:#d40000;
+}
+
+.option input{
+  transform:scale(1.35);
+  margin-right:12px;
+}
+
+.buttons{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:35px;
+  gap:15px;
+}
+
+button{
+  border:none;
+  padding:15px 34px;
+  font-size:21px;
+  font-weight:600;
+  border-radius:12px;
+  cursor:pointer;
+  font-family:'Poppins', Arial, sans-serif;
+}
+
+#prevBtn{
+  background:#555;
+  color:white;
+}
+
+#nextBtn{
+  background:#d40000;
+  color:white;
+}
+
+#submitBtn{
+  background:#008000;
+  color:white;
+  display:none;
+}
+
+#result{
+  display:none;
+  text-align:center;
+  font-size:30px;
+  font-weight:700;
+  color:#006400;
+  line-height:1.8;
+  margin-top:30px;
+}
+
+@media print{
+  .buttons{
+    display:none;
+  }
+  .exam-wrapper{
+    page-break-after:always;
+  }
+}
 </style>
 </head>
+
 <body>
 
-<div class="container">
-<h1>E104 Review Quiz</h1>
+<div class="exam-wrapper">
 
-<form id="quizForm"></form>
+<h1>E104 Review Exam</h1>
 
-<button onclick="submitQuiz()">Submit</button>
+<div class="progress" id="progress"></div>
+
+<div class="question" id="questionText"></div>
+
+<div id="optionsBox"></div>
+
 <div id="result"></div>
+
+<div class="buttons">
+  <button id="prevBtn" onclick="prevQuestion()">Previous</button>
+  <button id="nextBtn" onclick="nextQuestion()">Next</button>
+  <button id="submitBtn" onclick="submitExam()">Submit</button>
+</div>
+
 </div>
 
 <script>
 const questions = [
-{q:"Who’s Shawn?", options:["The middle-aged man on the couch.","That’s right."], answer:0},
-{q:"Where’s Samantha?", options:["She couldn’t make it.","I’d like to meet her."], answer:0},
-{q:"Is Avery the one wearing glasses?", options:["That’s right.","She’s running late."], answer:0},
-{q:"How tall is she?", options:["Fairly long.","Pretty short."], answer:1},
-
-{q:"Jill has driven the same car ______ 2004.", options:["for","since"], answer:1},
-{q:"I have been a teacher ______ several years.", options:["for","since"], answer:0},
-{q:"I haven’t had this much fun ______ I was a kid!", options:["for","since"], answer:1},
-{q:"I’ve been awake ______ 4:00 this morning.", options:["for","since"], answer:1},
-{q:"Kyoko was an exchange student in Peru ______ a whole semester.", options:["for","since"], answer:0},
-{q:"Marcus has lived in Dubai ______ 2010.", options:["for","since"], answer:1},
-{q:"I haven’t seen you ______ high school.", options:["for","since"], answer:1},
-{q:"I’ve been here ______ over an hour!", options:["for","since"], answer:0},
-{q:"Mr. and Mrs. Lopez have been married ______ nearly 50 years.", options:["for","since"], answer:0},
-
-{q:"Has John visited his brother lately?", options:["How many times?","No, he hasn’t."], answer:1},
-{q:"Are you having a good time?", options:["Yes, in a long time.","Yes, really good."], answer:1},
-{q:"How long did Theresa stay at the party?", options:["For two hours.","Since midnight."], answer:0},
-{q:"Have you had breakfast?", options:["Yes, in a few minutes.","Yes, I’ve already eaten."], answer:1},
-{q:"How many times has Tony lost his keys?", options:["Twice.","Not yet."], answer:0},
-{q:"Do you want to see that new movie?", options:["I never have. What about you?","Sure. I hear it’s great."], answer:1},
-{q:"Have you been here long?", options:["No, not yet.","No, just a few minutes."], answer:1},
-{q:"Have you seen Sara today?", options:["Yes, I saw her this morning.","Yes, tomorrow."], answer:0},
-
-{q:"Everything is very ______ in Singapore.", options:["cheap","expensive","noisy"], answer:1},
-{q:"Chicago is a really ______ city.", options:["beautiful","cheap","quiet"], answer:0},
-{q:"The nightlife there is pretty ______.", options:["boring","nice","interesting"], answer:0},
-{q:"It’s not very ______ late at night.", options:["hot","interesting","safe"], answer:2},
-{q:"It’s a very ______ city.", options:["spacious","crowded","relaxing"], answer:1},
-
-{q:"You ______ the new zoo. It’s very interesting.", options:["shouldn’t miss","should see","can get"], answer:1},
-{q:"You ______ near the airport. It’s too noisy.", options:["shouldn’t stay","can take","should see"], answer:0},
-{q:"You ______ the museum. It has some new exhibits.", options:["should see","shouldn’t walk","can get"], answer:0},
-{q:"You ______ a bus tour of the city if you like.", options:["can take","shouldn’t miss","shouldn’t stay"], answer:0},
-{q:"You ______ alone at night. It’s too dangerous.", options:["shouldn’t walk","can get","should see"], answer:0},
-{q:"You ______ a taxi if you’re out late.", options:["can get","shouldn’t stay","shouldn’t miss"], answer:0},
-
-{q:"What ______ do there?", options:["should I","you should"], answer:0},
-{q:"______ miss Kyoto, the old capital city.", options:["You should","You shouldn’t"], answer:1},
-{q:"For example, ______ see the Ryoanji Temple.", options:["you should","I should"], answer:0},
-{q:"Hakone is very popular, too. ______ go there?", options:["Should I","I should"], answer:0},
-{q:"Yes, ______.", options:["you should","you shouldn’t"], answer:0},
-{q:"______ take a lot of money with me?", options:["Should I","I should"], answer:0},
-{q:"No, ______.", options:["you should","you shouldn’t"], answer:1},
-{q:"So when ______ go there?", options:["should I","I should"], answer:0},
-
-{q:"Yes, please. I need something for a headache.", options:["Can I help you?","Should I help you?"], answer:0},
-{q:"Sure. Here you are.", options:["Can I have a bottle of pain medicine?","I suggest a bottle of pain medicine."], answer:0},
-{q:"I suggest this lotion. It works very well.", options:["What do you need for a sunburn?","What do you have for a sunburn?"], answer:1},
-{q:"Do you suggest this lotion?", options:["Yes, I do. It’s very effective.","Do you suggest this lotion?"], answer:0},
-{q:"Hi. Can I help you?", options:["Can I suggest something for sore muscles?","Could I have something for sore muscles?"], answer:1},
-{q:"Sure. Try this ointment.", options:["Could I try this ointment?","Try this ointment."], answer:0},
-{q:"Try these tablets. They really work.", options:["What should you get for the flu?","What do you suggest for the flu?"], answer:1},
-{q:"Try these tablets. They really work.", options:["OK, I’ll take them.","Try these tablets."], answer:0},
-{q:"Could I have a box of tissues?", options:["You should get a box of tissues.","Could I have a box of tissues?"], answer:1},
-
-{q:"What should I do ______ it?", options:["for","to","with"], answer:0},
-{q:"You should stay ______ home.", options:["at","in","of"], answer:0},
-{q:"And go ______ bed early.", options:["in","of","to"], answer:2},
-{q:"Try drinking some hot tea ______ honey.", options:["for","of","with"], answer:2},
-{q:"I suggest you get a big box ______ tissues.", options:["at","in","of"], answer:2},
-
-{q:"I don’t want fast food tonight.", options:["I don’t either.","So do I.","I do too."], answer:0},
-{q:"I really like Mexican food.", options:["I don’t either.","So do I.","Neither do I."], answer:1},
-{q:"I’m in the mood for Italian food.", options:["I am too.","I don’t either.","Neither am I."], answer:0},
-{q:"I can’t stand spicy food.", options:["I can too.","Neither can I.","So can I."], answer:1},
-{q:"I don’t like greasy food very much.", options:["I don’t either.","So do I.","I do too."], answer:0},
-{q:"I want to eat healthy food for lunch.", options:["I don’t either.","I am too.","So do I."], answer:2},
-
-{q:"What would you like?", options:["I’ll be your server today.","Yes, I’d like to.","I’ll have a beef burrito."], answer:2},
-{q:"Would you like soup or salad?", options:["I guess I will, thanks.","I’d like soup, please.","Yes, please."], answer:1},
-{q:"What would you like on your pizza?", options:["I’ll have pepperoni.","I’d like a soda, please.","Small, please."], answer:0},
-{q:"Would you like anything to drink?", options:["No, thanks.","Yes, a hamburger, please.","I’ll have some noodles, please."], answer:0},
-{q:"What flavor ice cream would you like?", options:["Fresh, please.","Vanilla, please.","Ice cream, please."], answer:1},
-{q:"Would you like anything else?", options:["Yes, thank you very much.","Not at all, thanks.","That’ll be all, thanks."], answer:2},
-
-{q:"Baked potatoes are less ______ than french fries.", options:["greasy","healthy","spicy"], answer:0},
-{q:"In a restaurant, the server takes your ______.", options:["table","order","service"], answer:1},
-{q:"Many people like ______ on their salad.", options:["dessert","dressing","soda"], answer:1},
-{q:"They prefer food to be ______.", options:["bland","hot","rich"], answer:0},
-{q:"Strawberry is a popular ice cream ______.", options:["drink","flavor","meal"], answer:1}
+{
+q:`A: Who’s Shawn?
+B: ______________________________`,
+options:["The middle-aged man on the couch.","That’s right."],
+answer:0
+},
+{
+q:`A: Where’s Samantha?
+B: ______________________________`,
+options:["She couldn’t make it.","I’d like to meet her."],
+answer:0
+},
+{
+q:`A: Is Avery the one wearing glasses?
+B: ______________________________`,
+options:["That’s right.","She’s running late."],
+answer:0
+},
+{
+q:`A: How tall is she?
+B: ______________________________`,
+options:["Fairly long.","Pretty short."],
+answer:1
+},
+{
+q:`Jill has driven the same car ______ 2004.`,
+options:["for","since"],
+answer:1
+},
+{
+q:`I have been a teacher ______ several years.`,
+options:["for","since"],
+answer:0
+},
+{
+q:`I haven’t had this much fun ______ I was a kid!`,
+options:["for","since"],
+answer:1
+},
+{
+q:`I’m so sleepy. I’ve been awake ______ 4:00 this morning.`,
+options:["for","since"],
+answer:1
+},
+{
+q:`Kyoko was an exchange student in Peru ______ a whole semester.`,
+options:["for","since"],
+answer:0
+},
+{
+q:`Marcus has lived in Dubai ______ 2010.`,
+options:["for","since"],
+answer:1
+},
+{
+q:`How are you? I haven’t seen you ______ high school.`,
+options:["for","since"],
+answer:1
+},
+{
+q:`Where have you been? I’ve been here ______ over an hour!`,
+options:["for","since"],
+answer:0
+},
+{
+q:`Mr. and Mrs. Lopez have been married ______ nearly 50 years.`,
+options:["for","since"],
+answer:0
+},
+{
+q:`A: Has John visited his brother lately?
+B: ______________________________.`,
+options:["How many times?","No, he hasn’t."],
+answer:1
+},
+{
+q:`A: Are you having a good time?
+B: ______________________________`,
+options:["Yes, in a long time.","Yes, really good."],
+answer:1
+},
+{
+q:`A: How long did Theresa stay at the party?
+B: ______________________________`,
+options:["For two hours.","Since midnight."],
+answer:0
+},
+{
+q:`A: Have you had breakfast?
+B: ______________________________`,
+options:["Yes, in a few minutes.","Yes, I’ve already eaten."],
+answer:1
+},
+{
+q:`A: How many times has Tony lost his keys?
+B: ______________________________`,
+options:["Twice.","Not yet."],
+answer:0
+},
+{
+q:`A: Do you want to see that new movie?
+B: ______________________________`,
+options:["I never have. What about you?","Sure. I hear it’s great."],
+answer:1
+},
+{
+q:`A: Have you been here long?
+B: ______________________________`,
+options:["No, not yet.","No, just a few minutes."],
+answer:1
+},
+{
+q:`A: Have you seen Sara today?
+B: ______________________________`,
+options:["Yes, I saw her this morning.","Yes, tomorrow."],
+answer:0
+},
+{
+q:`Prices are high in Singapore. Everything is very expensive there.`,
+options:["cheap","expensive","noisy"],
+answer:1
+},
+{
+q:`Chicago has amazing skyscrapers right next to a gorgeous lake. It’s a really __________ city.`,
+options:["beautiful","cheap","quiet"],
+answer:0
+},
+{
+q:`My hometown is not an exciting place. The nightlife there is pretty __________.`,
+options:["boring","nice","interesting"],
+answer:0
+},
+{
+q:`Some parts of our city are fairly dangerous. It’s not very __________ late at night.`,
+options:["hot","interesting","safe"],
+answer:2
+},
+{
+q:`The streets in this city are always full of people, cars, and buses. It’s a very __________ city.`,
+options:["spacious","crowded","relaxing"],
+answer:1
+},
+{
+q:`You ______ the new zoo. It’s very interesting.`,
+options:["shouldn’t miss","should see","can get"],
+answer:1
+},
+{
+q:`You ______ near the airport. It’s too noisy.`,
+options:["shouldn’t stay","can take","should see"],
+answer:0
+},
+{
+q:`You ______ the museum. It has some new exhibits.`,
+options:["should see","shouldn’t walk","can get"],
+answer:0
+},
+{
+q:`You ______ a bus tour of the city if you like.`,
+options:["can take","shouldn’t miss","shouldn’t stay"],
+answer:0
+},
+{
+q:`You ______ alone at night. It’s too dangerous.`,
+options:["shouldn’t walk","can get","should see"],
+answer:0
+},
+{
+q:`You ______ a taxi if you’re out late.`,
+options:["can get","shouldn’t stay","shouldn’t miss"],
+answer:0
+},
+{
+q:`A: I’m taking my vacation in Japan. What ______ do there?`,
+options:["should I","you should"],
+answer:0
+},
+{
+q:`B: ______ miss Kyoto, the old capital city.`,
+options:["You should","You shouldn’t"],
+answer:1
+},
+{
+q:`B: For example, ______ see the Ryoanji Temple.`,
+options:["you should","I should"],
+answer:0
+},
+{
+q:`A: Hakone is very popular, too. ______ go there?`,
+options:["Should I","I should"],
+answer:0
+},
+{
+q:`B: Yes, ______. It’s very interesting, and the hot springs are fantastic.`,
+options:["you should","you shouldn’t"],
+answer:0
+},
+{
+q:`A: ______ take a lot of money with me?`,
+options:["Should I","I should"],
+answer:0
+},
+{
+q:`B: No, ______. You can use the ATMs in Japan.`,
+options:["you should","you shouldn’t"],
+answer:1
+},
+{
+q:`A: So when ______ go there?`,
+options:["should I","I should"],
+answer:0
+},
+{
+q:`A: ______
+B: Yes, please. I need something for a headache.`,
+options:["Can I help you?","Should I help you?"],
+answer:0
+},
+{
+q:`A: Yes. ______
+B: Sure. Here you are.`,
+options:["Can I have a bottle of pain medicine?","I suggest a bottle of pain medicine."],
+answer:0
+},
+{
+q:`A: ______
+B: I suggest this lotion. It works very well.`,
+options:["What do you need for a sunburn?","What do you have for a sunburn?"],
+answer:1
+},
+{
+q:`A: Do you suggest this lotion?
+B: ______`,
+options:["Yes, I do. It’s very effective.","Do you suggest this lotion?"],
+answer:0
+},
+{
+q:`A: Hi. Can I help you?
+B: ______`,
+options:["Can I suggest something for sore muscles?","Could I have something for sore muscles?"],
+answer:1
+},
+{
+q:`A: ______
+B: Sure. Try this ointment. It’s very popular.`,
+options:["Could I try this ointment?","Try this ointment."],
+answer:0
+},
+{
+q:`A: Thanks. ______
+B: Try these tablets. They really work.`,
+options:["What should you get for the flu?","What do you suggest for the flu?"],
+answer:1
+},
+{
+q:`A: Try these tablets. They really work.
+B: ______`,
+options:["OK, I’ll take them.","Try these tablets."],
+answer:0
+},
+{
+q:`A: OK, thanks. I’ll take them. ______
+B: Sure. Here you are.`,
+options:["You should get a box of tissues.","Could I have a box of tissues?"],
+answer:1
+},
+{
+q:`A: Wow, you don’t look very good! Do you feel OK?
+B: No, I think I’m getting a cold. What should I do ______ it?`,
+options:["for","to","with"],
+answer:0
+},
+{
+q:`A: You should stay ______ home.
+B: OK, I will.`,
+options:["at","in","of"],
+answer:0
+},
+{
+q:`A: And go ______ bed early.
+B: That’s a good idea.`,
+options:["in","of","to"],
+answer:2
+},
+{
+q:`A: Try drinking some hot tea ______ honey.
+B: That sounds nice.`,
+options:["for","of","with"],
+answer:2
+},
+{
+q:`A: I suggest you get a big box ______ tissues.
+B: Yes, I need that!`,
+options:["at","in","of"],
+answer:2
+},
+{
+q:`A: I don’t want fast food tonight.
+B: ______`,
+options:["I don’t either.","So do I.","I do too."],
+answer:0
+},
+{
+q:`A: I really like Mexican food.
+B: ______`,
+options:["I don’t either.","So do I.","Neither do I."],
+answer:1
+},
+{
+q:`A: I’m in the mood for Italian food.
+B: ______`,
+options:["I am too.","I don’t either.","Neither am I."],
+answer:0
+},
+{
+q:`A: I can’t stand spicy food.
+B: ______`,
+options:["I can too.","Neither can I.","So can I."],
+answer:1
+},
+{
+q:`A: I don’t like greasy food very much.
+B: ______`,
+options:["I don’t either.","So do I.","I do too."],
+answer:0
+},
+{
+q:`A: I want to eat healthy food for lunch.
+B: ______`,
+options:["I don’t either.","I am too.","So do I."],
+answer:2
+},
+{
+q:`A: What would you like?
+B: ______________________________`,
+options:["I’ll be your server today.","Yes, I’d like to.","I’ll have a beef burrito."],
+answer:2
+},
+{
+q:`A: Would you like soup or salad?
+B: ______________________________`,
+options:["I guess I will, thanks.","I’d like soup, please.","Yes, please."],
+answer:1
+},
+{
+q:`A: What would you like on your pizza?
+B: ______________________________`,
+options:["I’ll have pepperoni.","I’d like a soda, please.","Small, please."],
+answer:0
+},
+{
+q:`A: Would you like anything to drink?
+B: ______________________________`,
+options:["No, thanks.","Yes, a hamburger, please.","I’ll have some noodles, please."],
+answer:0
+},
+{
+q:`A: What flavor ice cream would you like?
+B: ______________________________`,
+options:["Fresh, please.","Vanilla, please.","Ice cream, please."],
+answer:1
+},
+{
+q:`A: Would you like anything else?
+B: ______________________________`,
+options:["Yes, thank you very much.","Not at all, thanks.","That’ll be all, thanks."],
+answer:2
+},
+{
+q:`Baked potatoes are less ______ than french fries.`,
+options:["greasy","healthy","spicy"],
+answer:0
+},
+{
+q:`In a restaurant, the server takes your ______.`,
+options:["table","order","service"],
+answer:1
+},
+{
+q:`Many people like ______ on their salad.`,
+options:["dessert","dressing","soda"],
+answer:1
+},
+{
+q:`Some people rarely cook with spices. They prefer food to be ______.`,
+options:["bland","hot","rich"],
+answer:0
+},
+{
+q:`Strawberry is a popular ice cream ______.`,
+options:["drink","flavor","meal"],
+answer:1
+},
+{
+q:`A: I ______ decide where to go on my vacation.
+B: You should go to India. It’s my favorite place to visit.`,
+options:["can","can’t","should"],
+answer:1
+},
+{
+q:`A: I’m planning to go to Bogotá next year. When do you think I ______ go?
+B: You can go anytime. The weather is nice all year.`,
+options:["can","should","shouldn’t"],
+answer:1
+},
+{
+q:`A: ______ I rent a car when I arrive in Cairo?
+B: No, you should definitely use the subway.`,
+options:["Can","Should","Can’t"],
+answer:1
+},
+{
+q:`A: Where ______ I get some nice jewelry in Bangkok?
+B: You shouldn’t miss the weekend market.`,
+options:["can","shouldn’t","must"],
+answer:0
+},
+{
+q:`A: What ______ I see from the Eiffel Tower?
+B: You can see all of Paris, but in bad weather you can’t see anything.`,
+options:["can","should","can’t"],
+answer:0
+},
+{
+q:`A: ______ I help you?`,
+options:["May","Should","Will"],
+answer:0
+},
+{
+q:`B: Yes. ______ like some pain medicine, please.`,
+options:["I’ll","I’d","I’m"],
+answer:1
+},
+{
+q:`A: ______ you like the large bottle or the small one?`,
+options:["Will","Can","Would"],
+answer:2
+},
+{
+q:`B: The large one, please. And ______ I have some cough drops, too? I have a terrible cough.`,
+options:["would","could","will"],
+answer:1
+},
+{
+q:`A: Sure. A big or small bag?
+B: ______ have a small bag, please.`,
+options:["I’d","I’ll","I’ve"],
+answer:0
+},
+{
+q:`A: What color is your brother’s hair?
+B: ______`,
+options:["It’s medium length.","It’s dark brown.","It’s very curly."],
+answer:1
+},
+{
+q:`A: I’m not crazy about American food.
+B: ______`,
+options:["Really? Are you?","So am I.","I’m not either."],
+answer:2
+},
+{
+q:`A: Could I have something for insomnia?
+B: ______`,
+options:["Thank you. I do.","OK, I’ll take it.","Try this herbal tea."],
+answer:2
+},
+{
+q:`A: Are you doing anything tomorrow night?
+B: ______`,
+options:["Would you like to come?","Yes, I’m going to see a movie.","All right. Thanks a lot."],
+answer:1
+},
+{
+q:`A: I really enjoy dancing.
+B: ______`,
+options:["So do I.","Why not?","I can’t either."],
+answer:0
+},
+{
+q:`A: You’ve really changed!
+B: ______`,
+options:["That’s right. I do!","Pretty good, thanks.","I have a new hairstyle."],
+answer:2
+},
+{
+q:`Betty is medium ______. She’s about 171 cm tall.`,
+options:["looks","hair","height"],
+answer:2
+},
+{
+q:`Kim went to a drugstore yesterday and bought a ______ of pain medicine.`,
+options:["tube","bottle","can"],
+answer:1
+},
+{
+q:`Martin ______ a bike for the first time yesterday.`,
+options:["rode","drove","wore"],
+answer:0
+},
+{
+q:`I love live performances, so I bought tickets for a ______ this weekend.`,
+options:["picnic","beach party","rock concert"],
+answer:2
+},
+{
+q:`I wanted to change my appearance, so I ______.`,
+options:["learned a new sport","dyed my hair","got a bank loan"],
+answer:1
+},
+{
+q:`A: ______ I take your order?`,
+options:["May","Will","Would"],
+answer:0
+},
+{
+q:`B: Yes. ______ have a hamburger with french fries, please.`,
+options:["I’d","I’ll","I’m"],
+answer:1
+},
+{
+q:`A: And what ______ you like to drink with that?`,
+options:["would","will","can"],
+answer:0
+},
+{
+q:`B: ______ I have a soda with a lot of ice?`,
+options:["Would","Could","Will"],
+answer:1
+},
+{
+q:`B: ______ like a large one, please.`,
+options:["I’ll","I’ve","I’d"],
+answer:2
+},
+{
+q:`A: What does your boyfriend look like?
+B: ______`,
+options:["He’s tall and handsome.","He’s the man sitting on the couch.","He’s the one in a blue T-shirt."],
+answer:0
+},
+{
+q:`A: I love Mexican food.
+B: ______`,
+options:["I don’t either.","Really? I do.","So do I."],
+answer:2
+},
+{
+q:`A: What can I take for a headache?
+B: ______`,
+options:["I’d like some pain medicine, please.","Can I have some pain medicine?","Why don’t you take some pain medicine?"],
+answer:2
+},
+{
+q:`A: What are you doing tonight?
+B: ______`,
+options:["Sure. I’d love to.","I’m going to work late.","No, I’m not."],
+answer:1
+},
+{
+q:`A: I’m not in the mood for a movie.
+B: ______`,
+options:["I’d love to.","Neither am I.","Great! Let’s go."],
+answer:1
+},
+{
+q:`A: Hey, you look really different!
+B: ______`,
+options:["Yes, I got one last week.","I know. I got new glasses.","I moved to a new apartment."],
+answer:1
+},
+{
+q:`Tom isn’t blond. His hair is very ______.`,
+options:["straight","dark","short"],
+answer:1
+},
+{
+q:`I went to the drugstore yesterday and bought a tube of ______.`,
+options:["tissues","cough drops","toothpaste"],
+answer:2
+},
+{
+q:`Martin likes to go away on weekends. Last Saturday, he ______ his truck to the beach.`,
+options:["rode","drove","lost"],
+answer:1
+},
+{
+q:`I’d like to see some of our friends. Let’s invite Rick and Simone over to our house and have a ______.`,
+options:["musical","barbecue","film festival"],
+answer:1
+},
+{
+q:`I wanted to change how I look, so I ______.`,
+options:["got a credit card","started a new hobby","grew a beard"],
+answer:2
+}
 ];
 
-const form = document.getElementById("quizForm");
+let currentQuestion = 0;
+let userAnswers = new Array(questions.length).fill(null);
 
-questions.forEach((item,index)=>{
-let div=document.createElement("div");
-div.className="question";
-div.innerHTML=`<p>${index+1}. ${item.q}</p>`;
-item.options.forEach((opt,i)=>{
-div.innerHTML+=`
-<label>
-<input type="radio" name="q${index}" value="${i}">
-${opt}
-</label>`;
-});
-form.appendChild(div);
-});
+function showQuestion(){
+  const q = questions[currentQuestion];
 
-function submitQuiz(){
-let score=0;
-questions.forEach((item,index)=>{
-let selected=document.querySelector(`input[name="q${index}"]:checked`);
-let labels=document.querySelectorAll(`input[name="q${index}"]`);
-labels.forEach(input=>{
-input.parentElement.classList.remove("correct","wrong");
-if(Number(input.value)===item.answer){
-input.parentElement.classList.add("correct");
+  document.getElementById("progress").innerHTML =
+    "Question " + (currentQuestion + 1) + " of " + questions.length;
+
+  document.getElementById("questionText").innerText = q.q;
+
+  const optionsBox = document.getElementById("optionsBox");
+  optionsBox.innerHTML = "";
+
+  q.options.forEach((option, index)=>{
+    const label = document.createElement("label");
+    label.className = "option";
+    label.innerHTML =
+      `<input type="radio" name="answer" value="${index}" 
+      ${userAnswers[currentQuestion] === index ? "checked" : ""}>
+      ${option}`;
+    optionsBox.appendChild(label);
+  });
+
+  document.querySelectorAll('input[name="answer"]').forEach(input=>{
+    input.addEventListener("change", function(){
+      userAnswers[currentQuestion] = Number(this.value);
+    });
+  });
+
+  document.getElementById("prevBtn").style.visibility =
+    currentQuestion === 0 ? "hidden" : "visible";
+
+  document.getElementById("nextBtn").style.display =
+    currentQuestion === questions.length - 1 ? "none" : "inline-block";
+
+  document.getElementById("submitBtn").style.display =
+    currentQuestion === questions.length - 1 ? "inline-block" : "none";
 }
-});
-if(selected){
-if(Number(selected.value)===item.answer){
-score++;
-}else{
-selected.parentElement.classList.add("wrong");
+
+function nextQuestion(){
+  if(currentQuestion < questions.length - 1){
+    currentQuestion++;
+    showQuestion();
+  }
 }
+
+function prevQuestion(){
+  if(currentQuestion > 0){
+    currentQuestion--;
+    showQuestion();
+  }
 }
-});
-document.getElementById("result").innerHTML=
-`Your score: ${score} / ${questions.length}`;
+
+function submitExam(){
+  let score = 0;
+
+  questions.forEach((q, index)=>{
+    if(userAnswers[index] === q.answer){
+      score++;
+    }
+  });
+
+  let message = "";
+
+  if(score === questions.length){
+    message = "🌟 Well Done! Perfect Score!";
+  }else if(score >= questions.length * 0.8){
+    message = "👏 Well Done! Excellent work!";
+  }else if(score >= questions.length * 0.6){
+    message = "👍 Good job! Keep going!";
+  }else{
+    message = "💪 Keep practicing! You can do better!";
+  }
+
+  document.getElementById("questionText").style.display = "none";
+  document.getElementById("optionsBox").style.display = "none";
+  document.getElementById("progress").style.display = "none";
+  document.querySelector(".buttons").style.display = "none";
+
+  const result = document.getElementById("result");
+  result.style.display = "block";
+  result.innerHTML =
+    "Your Score: " + score + " / " + questions.length +
+    "<br>" + message;
 }
+
+showQuestion();
 </script>
 
 </body>
